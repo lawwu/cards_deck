@@ -8,7 +8,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: lawwu/actions/test-nbdev@37e6eaafe1a88357cd265391d866fcae72131348 # v1.2.0
+      - uses: lawwu/actions/test-nbdev@2748aac4a1a06b5aea10eb123267e0427be8c247 # test-nbdev/v1.0.0
         with:
           nbdev-version: '2.0.3'
           check-exports: 'false'
