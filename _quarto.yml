@@ -1,8 +1,11 @@
-ipynb-filters: [nbdev_filter]
+execute:
+  enabled: false
 
 project:
   type: website
   output-dir: _docs
+  render:
+    - "*.ipynb"
   preview:
     port: 3000
     browser: false
@@ -14,25 +17,23 @@ format:
     toc: true
 
 website:
+  site-url: https://lawwu.github.io/cards_deck/
   title: "cards_deck"
   description: "An example repository for nbdev"
-  execute: 
-    enabled: false
   twitter-card: true
   open-graph: true
   reader-mode: true
   repo-branch: main
-  repo-url: https://github.com/fastai/cards_deck
+  repo-url: https://github.com/lawwu/cards_deck
   repo-actions: [issue]
   navbar:
     background: primary
     search: true
     right:
       - icon: github
-        href: https://github.com/fastai/cards_deck
+        href: https://github.com/lawwu/cards_deck
   sidebar:
     style: "floating"
 
-metadata-files: 
+metadata-files:
   - sidebar.yml
-  - custom.yml
