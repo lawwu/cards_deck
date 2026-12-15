@@ -8,7 +8,38 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: lawwu/actions/test-nbdev@6e5cc62e5195a4ff32578df24a78597377dc14c7 # test-nbdev/v1.0.1
+      - uses: lawwu/actions/test-nbdev@c63cf0c9d03add941028dba88a1094b834cffee7 # test-nbdev/v1.1.0
+        id: notebooks
         with:
           nbdev-version: '2.0.3'
-          check-exports: 'false'
+          render-docs: 'true'
+      - name: Verify published module links
+        env:
+          DOCS: ${{ steps.notebooks.outputs.docs-directory }}
+        run: |
+          test -s "$DOCS/card.html"
+          grep -Fq 'href="./card.html"' "$DOCS/index.html"
+          test -s "$DOCS/deck.html"
+          grep -Fq 'href="./deck.html"' "$DOCS/index.html"
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: ${{ steps.notebooks.outputs.docs-directory }}
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: lawwu/actions/deploy-pages@59173ae257e522d98b2ef8600bc75237e4fa1875 # deploy-pages/v1.0.0
+        id: deployment
